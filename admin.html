@@ -66,6 +66,7 @@ td{font-size:14px}
 <input id="pw" class="input" type="password" autocomplete="current-password" style="height:48px;font-size:16px">
 <span class="msg" id="login-msg" style="color:#9E1F26" role="alert"></span>
 <button class="btn-big btn-dark" type="submit" id="btn-login">들어가기</button>
+<a href="index.html" style="align-self:center;padding:8px;font-size:13px;color:var(--muted)">응모 화면으로 돌아가기</a>
 </form>
 </div>
 
@@ -75,7 +76,8 @@ td{font-size:14px}
 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
 <span class="pill" id="status"><i></i><span></span></span>
 <button class="btn" type="button" id="btn-refresh">새로고침</button>
-<a href="index.html" target="_blank" rel="noopener" style="font-size:14px;font-weight:500;color:var(--green)">응모 화면 보기</a>
+<button class="btn" type="button" id="btn-logout">로그아웃</button>
+<a href="index.html" style="font-size:14px;font-weight:500;color:var(--green)">응모 화면으로</a>
 </div>
 </div>
 
@@ -302,6 +304,8 @@ td{font-size:14px}
       render(r);
     }).catch(function () { m.style.color = '#9E1F26'; m.textContent = '연결이 원활하지 않아요.'; });
   });
+
+  $('btn-logout').addEventListener('click', function () { sessionStorage.removeItem(PW_KEY); location.href = 'index.html'; });
 
   /* 시작 */
   if (!API || API.indexOf('여기에') >= 0) { $('login-msg').textContent = 'config.js에 앱스크립트 주소를 넣어 주세요.'; return; }
