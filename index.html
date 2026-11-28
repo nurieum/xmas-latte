@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E2F2B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="크리스마스 라떼">
+<title>누리이음 CAFE · 크리스마스 라떼</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@700&family=Playfair+Display:ital,wght@1,500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1E2F2B;--green2:#2B413B;--line:#3A524B;--cream:#F1E6D2;--gold:#E3C77A;--red:#B8282F;--sub:#DCD3C2;--muted:#AEB9B2;--brown:#5C5247}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--green);color:#fff;font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,select{font-family:inherit}
+.app{position:relative;max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;overflow:hidden}
+.screen{display:none;flex-direction:column;min-height:100vh;min-height:100dvh}
+.screen.on{display:flex}
+.serif{font-family:'Gowun Batang',serif}
+.eyebrow{text-align:center;font-size:11px;font-weight:500;letter-spacing:4px;color:var(--gold)}
+h1{margin:0;font-family:'Gowun Batang',serif;font-size:28px;font-weight:700;line-height:1.35;letter-spacing:-.3px;text-align:center}
+.lead{margin:12px 0 0;font-size:15px;line-height:1.6;color:var(--sub);text-align:center}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;color:var(--sub)}
+.input{width:100%;height:48px;border:none;border-radius:12px;padding:0 14px;font-size:16px;color:var(--green);background:var(--cream);-webkit-appearance:none;appearance:none}
+select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231E2F2B' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--red)}
+.input::placeholder{color:#8A7E6E}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.agree{display:flex;align-items:center;gap:10px;min-height:36px;font-size:13px;color:var(--sub);cursor:pointer}
+.agree input{width:20px;height:20px;margin:0;accent-color:var(--red);flex-shrink:0}
+.err{font-size:13px;color:#F2A3A6;min-height:0}
+.btn{height:52px;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
+.btn:focus{outline:none}.btn:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+.btn-red{background:var(--red);color:#fff}
+.btn-gold{background:var(--gold);color:var(--green);display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px}
+.btn-dark{background:var(--green);color:#fff;font-size:16px}
+.btn-line{background:transparent;border:1.5px solid var(--green);color:var(--green);font-size:16px}
+.btn[disabled]{opacity:.6}
+.note{margin:0;text-align:center;font-size:12px;line-height:1.5;color:var(--muted)}
+.link{background:none;border:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:12px;cursor:pointer}
+.badge{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:14px;font-weight:500;letter-spacing:1px}
+.info{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-radius:16px;background:var(--green2)}
+.info .k{font-size:12px;color:var(--muted)}
+.info .v{font-size:17px;font-weight:700;color:var(--cream)}
+.info .d{font-size:17px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.info .sep{width:1px;height:36px;background:var(--line)}
+.stage{position:relative;width:100%;height:300px}
+.stage svg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.tag{position:absolute;left:50%;transform:translateX(-50%);width:84px;height:38px;margin-left:-15px;display:flex;align-items:center;justify-content:center;padding:0 6px;font-family:'Nanum Pen Script',cursive;color:var(--red);white-space:nowrap;overflow:hidden}
+.dot{position:absolute;border-radius:50%}
+.ribbon{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 34px;background:var(--red);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);white-space:nowrap}
+.ribbon span{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;font-weight:500;color:var(--cream)}
+.card{background:var(--cream);color:var(--green);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.kv .k{color:var(--brown)}.kv .v{font-weight:500;text-align:right}
+.paper{background:#FBF7EF;color:var(--green);border-radius:4px;padding:22px 24px;transform:rotate(-1.5deg);font-family:'Nanum Pen Script',cursive;display:flex;flex-direction:column;gap:6px}
+.modal{position:fixed;inset:0;background:rgba(10,18,16,.6);display:none;align-items:center;justify-content:center;padding:0 20px;z-index:10}
+.modal.on{display:flex}
+.sheet{width:100%;max-width:390px;background:var(--cream);color:var(--green);border-radius:16px;padding:24px 22px 12px;display:flex;flex-direction:column;gap:12px}
+.toast{margin:0;padding:12px 14px;border-radius:10px;background:#FBF7EF;font-size:13px;line-height:1.6;white-space:pre-line;display:none}
+.loading{align-items:center;justify-content:center;color:var(--muted);font-size:14px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="screen loading on" id="s-loading"><span id="loading-text">불러오는 중…</span></section>
+
+<section class="screen" id="s-form" style="padding:20px 20px 16px">
+<div class="eyebrow">NURIEUM CAFE</div>
+<div style="position:relative;margin-top:14px">
+<div style="border-radius:16px;overflow:hidden;height:260px"><img src="images/latte.jpg" alt="크리스마스 라떼" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></div>
+<div class="ribbon"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" fill="#E3C77A"/></svg><span>Christmas Latte</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" fill="#E3C77A"/></svg></div>
+</div>
+<div style="margin-top:38px">
+<h1>오늘 커피는<br>크리스마스 맛이에요</h1>
+<p class="lead" style="margin-top:8px;line-height:1.5">소원을 남기면 산타가 찾아갈지도 몰라요</p>
+</div>
+<form id="entry-form" novalidate style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px">
+<div class="field"><label for="f-company">그룹사</label><select id="f-company" class="input"><option value="">선택해 주세요</option></select></div>
+<div class="row2">
+<div class="field"><label for="f-dept">부서</label><input id="f-dept" class="input" type="text" placeholder="경영지원팀" maxlength="40" autocomplete="organization-title"></div>
+<div class="field"><label for="f-name">이름</label><input id="f-name" class="input" type="text" placeholder="홍길동" maxlength="20" autocomplete="name"></div>
+</div>
+<label class="agree"><input id="f-agree" type="checkbox"><span>개인정보 수집·이용 동의 (당첨 안내용, 종료 후 파기)</span></label>
+<span class="err" id="form-err" role="alert"></span>
+<button class="btn btn-red" type="submit" id="btn-enter">응모하기</button>
+<p class="note">당첨자 발표 <span class="js-announce"></span></p>
+</form>
+</section>
+
+<section class="screen" id="s-done" style="padding:56px 0 16px;align-items:center">
+<span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E3C77A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span id="done-badge">응모 완료</span></span>
+<div class="stage" style="margin-top:16px" id="done-stage"></div>
+<h1><span class="js-name"></span>님의 양말이<br>트리 옆에 걸렸어요</h1>
+<p class="lead">크리스마스 이브, 산타가 몰래 채워 둘 거예요</p>
+<div style="margin-top:auto;width:100%;padding:24px 24px 0">
+<div class="info">
+<div style="display:flex;flex-direction:column;gap:4px"><span class="k">당첨자 발표</span><span class="v js-announce"></span></div>
+<span class="sep" aria-hidden="true"></span>
+<div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="k">크리스마스까지</span><span class="d js-dday"></span></div>
+</div>
+<button class="btn btn-gold" type="button" id="btn-save" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>결과 확인 링크 저장</button>
+<p class="note" style="margin-top:10px">발표일에 카운터 QR을 다시 찍어도 결과를 볼 수 있어요</p>
+<div style="text-align:center"><button class="link" type="button" id="btn-other">응모 화면으로</button></div>
+</div>
+</section>
+
+<section class="screen" id="s-win" style="padding:56px 0 24px;align-items:center">
+<span class="badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E3C77A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg>당첨을 축하해요</span>
+<div class="stage" style="margin-top:12px;height:290px" id="win-stage"></div>
+<h1 style="margin-top:4px"><span class="js-name"></span>님의 양말을<br>산타가 채웠어요</h1>
+<p class="lead">선물 수령 방법을 확인해 주세요</p>
+<div style="margin-top:auto;width:100%;padding:24px 24px 0">
+<div class="card">
+<div class="kv"><span class="k">선물</span><span class="v" style="font-weight:700" id="w-prize"></span></div>
+<div class="kv"><span class="k">받는 곳</span><span class="v" id="w-place"></span></div>
+<div class="kv"><span class="k">받는 기간</span><span class="v" id="w-period"></span></div>
+<div style="padding-top:12px;border-top:1px dashed #B9A98B;display:flex;justify-content:space-between;align-items:center;font-size:14px">
+<span style="color:var(--brown)">응모 번호</span>
+<span style="font-weight:700;letter-spacing:1px;font-variant-numeric:tabular-nums" id="w-id"></span>
+</div>
+</div>
+<p class="note" style="margin-top:12px" id="w-guide">이 화면을 카운터에 보여주세요</p>
+</div>
+</section>
+
+<section class="screen" id="s-lose" style="padding:56px 0 24px;align-items:center">
+<span class="badge">결과 발표</span>
+<div class="stage" style="margin-top:12px;height:290px" id="lose-stage"></div>
+<h1 style="margin-top:4px;font-size:26px;line-height:1.4">이번엔 산타가<br>다른 양말에 먼저 들렀어요</h1>
+<p class="lead">대신 양말 속에 쪽지를 두고 갔어요</p>
+<div style="margin-top:auto;width:100%;padding:24px 24px 0">
+<div class="paper">
+<span style="font-size:26px;line-height:1.2">To. <span class="js-name"></span>님</span>
+<span style="font-size:23px;line-height:1.35;color:#3D3A33">올 한 해 정말 수고 많았어요.<br>따뜻한 라떼처럼 포근한 연말 보내요!</span>
+<span style="font-size:23px;line-height:1.2;color:var(--red);align-self:flex-end">- 산타가</span>
+</div>
+</div>
+</section>
+
+<section class="screen" id="s-lookup" style="padding:56px 20px 24px">
+<div class="eyebrow">NURIEUM CAFE</div>
+<h1 style="margin-top:20px">산타가 다녀갔어요</h1>
+<p class="lead">응모할 때 입력한 정보로 결과를 확인하세요</p>
+<form id="lookup-form" novalidate style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+<div class="field"><label for="l-company">그룹사</label><select id="l-company" class="input"><option value="">선택해 주세요</option></select></div>
+<div class="row2">
+<div class="field"><label for="l-dept">부서</label><input id="l-dept" class="input" type="text" placeholder="경영지원팀" maxlength="40"></div>
+<div class="field"><label for="l-name">이름</label><input id="l-name" class="input" type="text" placeholder="홍길동" maxlength="20"></div>
+</div>
+<span class="err" id="lookup-err" role="alert"></span>
+<button class="btn btn-red" type="submit" id="btn-lookup">결과 확인하기</button>
+</form>
+</section>
+
+<section class="screen loading" id="s-error" style="padding:24px;text-align:center"><span id="error-text"></span></section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+<div class="sheet">
+<span id="modal-title" style="font-size:20px;font-weight:700;text-align:center">결과 확인 링크를 저장해 두세요</span>
+<span style="font-size:14px;line-height:1.6;color:var(--brown);text-align:center">발표일 <span class="js-announce"></span>에 이 링크나 카운터 QR로 들어오면 결과를 볼 수 있어요.</span>
+<button class="btn btn-dark" type="button" id="btn-copy" style="margin-top:8px">링크 복사</button>
+<button class="btn btn-line" type="button" id="btn-home">홈 화면에 추가</button>
+<p class="toast" id="toast" role="status"></p>
+<button class="link" type="button" id="btn-close" style="color:var(--brown);text-decoration:none;font-size:14px">닫기</button>
+</div>
+</div>
+
+</div>
+<script src="config.js"></script>
+<script>
+(function () {
+  var API = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || '';
+  var LS_KEY = 'nurieum_xmas_entry_v1';
+  var config = { companies: [], announceDate: '', published: false };
+  var saved = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(function (el) { el.classList.toggle('on', el.id === id); });
+    window.scrollTo(0, 0);
+  }
+  function fail(msg) { $('error-text').textContent = msg; show('s-error'); }
+  function today() {
+    var d = new Date(Date.now() + 9 * 3600000);
+    return d.toISOString().slice(0, 10);
+  }
+  function dday() {
+    var now = new Date(Date.now() + 9 * 3600000);
+    var y = now.getUTCFullYear();
+    var t0 = Date.UTC(y, now.getUTCMonth(), now.getUTCDate());
+    var xm = Date.UTC(y, 11, 25);
+    if (t0 > xm) xm = Date.UTC(y + 1, 11, 25);
+    var d = Math.round((xm - t0) / 86400000);
+    return d === 0 ? 'D-DAY' : 'D-' + d;
+  }
+  function load() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } }
+  function store(v) { try { localStorage.setItem(LS_KEY, JSON.stringify(v)); } catch (e) {} }
+  function clearStore() { try { localStorage.removeItem(LS_KEY); } catch (e) {} }
+
+  function apiGet(params) {
+    var q = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    return fetch(API + '?' + q).then(function (r) { return r.json(); });
+  }
+  function apiPost(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+
+  /* ---------- 양말 그림 ---------- */
+  var SIDE = '<g transform="translate(62 44) scale(0.75)"><path d="M28 0 v14" stroke="#E3C77A" stroke-width="2"/><rect x="6" y="14" width="56" height="26" rx="6" fill="#3A524B"/><path d="M10 40 V120 Q10 150 40 154 L82 160 Q104 162 104 140 Q104 122 82 118 L58 112 V40 Z" fill="#2B413B" stroke="#3A524B" stroke-width="2"/></g>'
+    + '<g transform="translate(262 44) scale(0.75)"><path d="M28 0 v14" stroke="#E3C77A" stroke-width="2"/><rect x="6" y="14" width="56" height="26" rx="6" fill="#3A524B"/><path d="M10 40 V120 Q10 150 40 154 L82 160 Q104 162 104 140 Q104 122 82 118 L58 112 V40 Z" fill="#2B413B" stroke="#3A524B" stroke-width="2"/></g>';
+  function sock(y, extra) {
+    return '<g transform="translate(130 ' + y + ')">' + (extra || '') + '<path d="M48 0 v' + (y === 50 ? 16 : 20) + '" stroke="#E3C77A" stroke-width="2"/>'
+      + '<rect x="8" y="' + (y === 50 ? 16 : 22) + '" width="84" height="38" rx="10" fill="#F1E6D2"/>'
+      + '<path d="M14 ' + (y === 50 ? 54 : 60) + ' V' + (y === 50 ? 168 : 174) + ' Q14 ' + (y === 50 ? 210 : 216) + ' 56 ' + (y === 50 ? 216 : 222) + ' L118 ' + (y === 50 ? 224 : 230) + ' Q150 ' + (y === 50 ? 228 : 234) + ' 150 ' + (y === 50 ? 196 : 202) + ' Q150 ' + (y === 50 ? 170 : 176) + ' 118 ' + (y === 50 ? 164 : 170) + ' L84 ' + (y === 50 ? 156 : 162) + ' V' + (y === 50 ? 54 : 60) + ' Z" fill="#B8282F"/>'
+      + '<path d="M14 ' + (y === 50 ? 120 : 126) + ' H84" stroke="#9E1F26" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>'
+      + '<path d="M14 ' + (y === 50 ? 150 : 156) + ' H84" stroke="#9E1F26" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/></g>';
+  }
+  var GIFT = '<rect x="18" y="-6" width="46" height="42" rx="4" fill="#E3C77A" transform="rotate(-8 41 15)"/><rect x="36" y="-6" width="10" height="42" fill="#B8282F" transform="rotate(-8 41 15)"/>'
+    + '<path d="M78 40 V0 Q78 -14 90 -14 Q102 -14 102 0" stroke="#F1E6D2" stroke-width="7" stroke-linecap="round" fill="none"/>'
+    + '<path d="M78 34 V6 M78 -2 Q80 -12 90 -13" stroke="#B8282F" stroke-width="7" stroke-linecap="round" stroke-dasharray="5 7" fill="none"/>';
+  var NOTE = '<rect x="30" y="-4" width="40" height="34" rx="2" fill="#ffffff" transform="rotate(10 50 13)"/><path d="M44 6 h18 M44 13 h12" stroke="#B9A98B" stroke-width="2" stroke-linecap="round" transform="rotate(10 50 13)"/>';
+  var STARS = '<path d="M60 90 l2.5 5.5 6 .8-4.4 4.2 1 6-5.1-2.9-5.1 2.9 1-6-4.4-4.2 6-.8z" fill="#E3C77A"/><path d="M318 70 l2 4.4 4.8.6-3.5 3.3.8 4.8-4.1-2.3-4.1 2.3.8-4.8-3.5-3.3 4.8-.6z" fill="#E3C77A"/><path d="M330 180 l1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5z" fill="#F1E6D2"/><circle cx="80" cy="200" r="3" fill="#F1E6D2"/><circle cx="300" cy="120" r="2.5" fill="#F1E6D2"/>';
+
+  function tagHtml(name, top) {
+    var n = String(name || '').trim();
+    var size = n.length <= 3 ? 26 : n.length === 4 ? 21 : 17;
+    var shown = n.length > 6 ? n.slice(0, 5) + '…' : n;
+    var el = document.createElement('div');
+    el.className = 'tag';
+    el.style.top = top + 'px';
+    el.style.fontSize = size + 'px';
+    el.textContent = shown;
+    return el;
+  }
+  function drawStage(id, kind, name) {
+    var stage = $(id);
+    var svg;
+    if (kind === 'done') {
+      svg = '<svg width="390" height="300" viewBox="0 0 390 300" fill="none" aria-hidden="true"><path d="M-10 24 Q195 80 400 24" stroke="#E3C77A" stroke-width="2"/>'
+        + '<circle cx="40" cy="36" r="5" fill="#B8282F"/><circle cx="135" cy="52" r="5" fill="#E3C77A"/><circle cx="255" cy="52" r="5" fill="#E3C77A"/><circle cx="350" cy="36" r="5" fill="#B8282F"/>'
+        + SIDE + sock(50) + '</svg>';
+    } else {
+      svg = '<svg width="390" height="290" viewBox="0 0 390 290" fill="none" aria-hidden="true"><path d="M-10 18 Q195 60 400 18" stroke="#E3C77A" stroke-width="2"/>'
+        + (kind === 'win' ? STARS : '') + sock(38, kind === 'win' ? GIFT : NOTE) + '</svg>';
+    }
+    stage.innerHTML = svg;
+    stage.appendChild(tagHtml(name, kind === 'done' ? 66 : 60));
+  }
+
+  /* ---------- 화면 채우기 ---------- */
+  function fillCommon() {
+    document.querySelectorAll('.js-announce').forEach(function (el) { el.textContent = config.announceDate || '추후 안내'; });
+    document.querySelectorAll('.js-dday').forEach(function (el) { el.textContent = dday(); });
+    ['f-company', 'l-company'].forEach(function (sid) {
+      var sel = $(sid);
+      config.companies.forEach(function (c) {
+        var o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o);
+      });
+    });
+  }
+  function setName(name) {
+    document.querySelectorAll('.js-name').forEach(function (el) { el.textContent = name; });
+  }
+  function showDone(entry, duplicate) {
+    setName(entry.name);
+    $('done-badge').textContent = duplicate ? '오늘은 이미 응모했어요' : '응모 완료';
+    drawStage('done-stage', 'done', entry.name);
+    show('s-done');
+  }
+  function showResult(r) {
+    if (!r || !r.ok) { fail((r && r.error) || '결과를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.'); return; }
+    if (r.status === 'win') {
+      setName(r.name);
+      $('w-prize').textContent = r.prize || '-';
+      $('w-place').textContent = r.place || '-';
+      $('w-period').textContent = r.period || '-';
+      $('w-id').textContent = r.id || '';
+      $('w-guide').textContent = r.received ? '선물을 받으셨어요. 즐거운 크리스마스 보내세요' : '이 화면을 카운터에 보여주세요';
+      drawStage('win-stage', 'win', r.name);
+      show('s-win');
+    } else if (r.status === 'lose') {
+      setName(r.name);
+      drawStage('lose-stage', 'lose', r.name);
+      show('s-lose');
+    } else if (r.status === 'pending') {
+      showDone({ name: r.name }, false);
+    } else {
+      $('lookup-err').textContent = '응모 내역을 찾지 못했어요. 입력한 정보를 확인해 주세요.';
+      show('s-lookup');
+    }
+  }
+
+  /* ---------- 응모 ---------- */
+  $('entry-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var company = $('f-company').value.trim();
+    var dept = $('f-dept').value.trim();
+    var name = $('f-name').value.trim();
+    var err = $('form-err');
+    if (!company) { err.textContent = '그룹사를 선택해 주세요.'; return; }
+    if (!dept) { err.textContent = '부서를 입력해 주세요.'; return; }
+    if (!name) { err.textContent = '이름을 입력해 주세요.'; return; }
+    if (!$('f-agree').checked) { err.textContent = '개인정보 수집·이용에 동의해 주세요.'; return; }
+    err.textContent = '';
+    var btn = $('btn-enter');
+    btn.disabled = true; btn.textContent = '보내는 중…';
+    apiPost({ action: 'enter', company: company, dept: dept, name: name, agree: true })
+      .then(function (r) {
+        if (!r.ok) { err.textContent = r.error || '응모하지 못했어요. 다시 시도해 주세요.'; return; }
+        saved = { id: r.id, k: r.token, name: r.name, company: r.company, dept: r.dept, date: r.date };
+        store(saved);
+        showDone(saved, r.duplicate);
+      })
+      .catch(function () { err.textContent = '연결이 원활하지 않아요. 다시 시도해 주세요.'; })
+      .then(function () { btn.disabled = false; btn.textContent = '응모하기'; });
+  });
+  ['f-company', 'f-dept', 'f-name', 'f-agree'].forEach(function (id) {
+    $(id).addEventListener('input', function () { $('form-err').textContent = ''; });
+  });
+
+  /* ---------- 결과 조회 ---------- */
+  $('lookup-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var company = $('l-company').value.trim(), dept = $('l-dept').value.trim(), name = $('l-name').value.trim();
+    var err = $('lookup-err');
+    if (!company || !dept || !name) { err.textContent = '그룹사, 부서, 이름을 모두 입력해 주세요.'; return; }
+    err.textContent = '';
+    var btn = $('btn-lookup');
+    btn.disabled = true; btn.textContent = '확인 중…';
+    apiPost({ action: 'lookup', company: company, dept: dept, name: name })
+      .then(showResult)
+      .catch(function () { err.textContent = '연결이 원활하지 않아요. 다시 시도해 주세요.'; })
+      .then(function () { btn.disabled = false; btn.textContent = '결과 확인하기'; });
+  });
+
+  /* ---------- 링크 저장 팝업 ---------- */
+  function resultLink() {
+    var base = location.origin + location.pathname;
+    return saved && saved.id ? base + '?id=' + encodeURIComponent(saved.id) + '&k=' + encodeURIComponent(saved.k) : base;
+  }
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.style.display = 'block'; }
+  $('btn-save').addEventListener('click', function () {
+    if (saved && saved.id) history.replaceState(null, '', resultLink());
+    $('toast').style.display = 'none';
+    $('modal').classList.add('on');
+  });
+  $('btn-close').addEventListener('click', function () { $('modal').classList.remove('on'); });
+  $('btn-copy').addEventListener('click', function () {
+    var link = resultLink();
+    var done = function () { toast('링크를 복사했어요.\n카톡 나에게 보내기나 메모에 붙여 두세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(done, function () { fallbackCopy(link); done(); });
+    } else { fallbackCopy(link); done(); }
+  });
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  $('btn-home').addEventListener('click', function () {
+    toast('아이폰: 사파리 아래 공유 버튼 → 홈 화면에 추가\n안드로이드: 크롬 오른쪽 위 ⋮ → 홈 화면에 추가');
+  });
+  $('btn-other').addEventListener('click', function () {
+    history.replaceState(null, '', location.pathname);
+    prefill(saved);
+    show(config.published ? 's-lookup' : 's-form');
+  });
+
+  function prefill(v) {
+    if (!v) return;
+    if (v.company) $('f-company').value = v.company;
+    if (v.dept) $('f-dept').value = v.dept;
+    if (v.name) $('f-name').value = v.name;
+  }
+
+  /* ---------- 시작 ---------- */
+  function start() {
+    if (!API || API.indexOf('여기에') >= 0) { fail('config.js에 앱스크립트 주소를 넣어 주세요.'); return; }
+    apiGet({ action: 'config' }).then(function (c) {
+      if (!c.ok) { fail(c.error || '설정을 불러오지 못했어요.'); return; }
+      config = c;
+      fillCommon();
+      var p = new URLSearchParams(location.search);
+      saved = load();
+      if (p.get('id') && p.get('k')) {
+        if (!saved || saved.id !== p.get('id')) saved = { id: p.get('id'), k: p.get('k') };
+        store(saved);
+      }
+      if (saved && saved.id && saved.k) {
+        if (config.published || !saved.name) {
+          apiGet({ action: 'result', id: saved.id, k: saved.k }).then(function (r) {
+            if (r.ok && r.status === 'pending') {
+              saved.name = r.name; store(saved);
+              if (!p.get('id')) { prefill(saved); show('s-form'); return; }
+              showDone(saved, false); return;
+            }
+            if (r.ok && r.status === 'notfound') { clearStore(); saved = null; show(config.published ? 's-lookup' : 's-form'); return; }
+            showResult(r);
+          }).catch(function () { fail('연결이 원활하지 않아요. 잠시 후 다시 열어 주세요.'); });
+          return;
+        }
+        if (p.get('id')) { showDone(saved, false); return; }
+        prefill(saved);
+        show('s-form');
+        return;
+      }
+      show(config.published ? 's-lookup' : 's-form');
+    }).catch(function () { fail('연결이 원활하지 않아요. 잠시 후 다시 열어 주세요.'); });
+  }
+  start();
+})();
+</script>
+</body>
+</html>

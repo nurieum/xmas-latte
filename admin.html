@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>크리스마스 라떼 이벤트 관리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1E2F2B;--gold:#E3C77A;--red:#B8282F;--bg:#F6F3EC;--line:#EEE8DC;--line2:#D8CCB4;--muted:#6B6257}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--green);font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+button:focus{outline:none}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-direction:column;gap:24px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:2px;color:var(--red)}
+h1{margin:4px 0 0;font-size:26px;font-weight:700;letter-spacing:-.5px}
+h2{margin:0;font-size:18px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:500}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpi{background:#fff;border-radius:16px;padding:20px}
+.kpi .k{font-size:13px;color:var(--muted)}
+.kpi .v{font-size:30px;font-weight:700;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:15px;font-weight:500;margin-left:4px}
+.kpi.dark{background:var(--green);color:#fff}.kpi.dark .k{color:#DCD3C2}.kpi.dark .v{color:var(--gold)}
+.cols{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.panel{background:#fff;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.main{flex:999 1 560px;min-width:0}
+.side{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.btn{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line2);background:#fff;color:var(--green);font-size:13px;cursor:pointer}
+.btn.on{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-big{height:48px;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+.btn-red{background:var(--red);color:#fff}
+.btn-dark{background:var(--green);color:#fff}
+.btn-outline{background:#fff;color:var(--green);border:1px solid var(--green)}
+.btn-big[disabled],.btn[disabled]{opacity:.55;cursor:default}
+.input{height:40px;border-radius:8px;border:1px solid var(--line2);padding:0 12px;font-size:14px;background:#fff}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px;max-height:620px;overflow-y:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;font-size:12px;font-weight:500;color:var(--muted);background:#FAF7F1}
+td{font-size:14px}
+.tag{font-size:12px;font-weight:500;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.t-none{background:#F1EDE4;color:var(--muted)}.t-win{background:#FBE9EA;color:#9E1F26}.t-got{background:#E6F0EA;color:#1F5A3A}.t-wait{background:#FBF3DD;color:#7A5A12}
+.muted{font-size:12px;color:var(--muted);line-height:1.5}
+.winner{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.msg{font-size:13px}
+.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login .panel{width:100%;max-width:360px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line2);background:#fff;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="login" id="login">
+<form class="panel" id="login-form">
+<span class="eyebrow">CHRISTMAS LATTE EVENT</span>
+<h2 style="font-size:22px">관리자 로그인</h2>
+<label for="pw" class="muted" style="font-size:13px">비밀번호</label>
+<input id="pw" class="input" type="password" autocomplete="current-password" style="height:48px;font-size:16px">
+<span class="msg" id="login-msg" style="color:#9E1F26" role="alert"></span>
+<button class="btn-big btn-dark" type="submit" id="btn-login">들어가기</button>
+</form>
+</div>
+
+<div class="wrap" id="app" style="display:none">
+<div class="top">
+<div><span class="eyebrow">CHRISTMAS LATTE EVENT</span><h1>이벤트 관리</h1></div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span class="pill" id="status"><i></i><span></span></span>
+<button class="btn" type="button" id="btn-refresh">새로고침</button>
+<a href="index.html" target="_blank" rel="noopener" style="font-size:14px;font-weight:500;color:var(--green)">응모 화면 보기</a>
+</div>
+</div>
+
+<div class="kpis">
+<div class="kpi"><div class="k">오늘 응모</div><div class="v"><span id="k-today">0</span><small>건</small></div></div>
+<div class="kpi"><div class="k">누적 응모</div><div class="v"><span id="k-total">0</span><small>건</small></div></div>
+<div class="kpi"><div class="k">응모한 사람</div><div class="v"><span id="k-people">0</span><small>명</small></div></div>
+<div class="kpi dark"><div class="k">크리스마스까지</div><div class="v" id="k-dday"></div></div>
+</div>
+
+<div class="cols">
+<div class="panel main">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
+<h2>응모 현황</h2>
+<button class="btn" type="button" id="btn-csv">엑셀(CSV) 다운로드</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px" id="filters">
+<label for="q" class="sr">이름, 부서, 응모 번호 검색</label>
+<input id="q" class="input" type="search" placeholder="이름, 부서, 응모 번호 검색" style="flex:1 1 220px">
+</div>
+<div class="tablebox">
+<table>
+<thead><tr><th>응모 시간</th><th>응모 번호</th><th>그룹사</th><th>부서</th><th>이름</th><th>결과</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<span class="muted" id="row-count"></span>
+</div>
+
+<div class="side">
+<div class="panel">
+<h2>추첨</h2>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span style="font-size:14px">당첨 인원</span>
+<div class="stepper">
+<button type="button" aria-label="인원 줄이기" id="dec">−</button>
+<label for="count" class="sr">당첨 인원</label>
+<input id="count" class="input" type="number" min="1" max="500" value="3" style="width:64px;text-align:center;font-size:16px;font-weight:700">
+<button type="button" aria-label="인원 늘리기" id="inc">+</button>
+</div>
+</div>
+<label style="display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer"><input id="dedup" type="checkbox" checked style="width:18px;height:18px;margin:0;accent-color:var(--green)">한 사람은 한 번만 당첨 (여러 번 응모해도)</label>
+<button class="btn-big btn-red" type="button" id="btn-draw">추첨하기</button>
+<div id="winners" style="display:none;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden"></div>
+<button class="btn-big btn-dark" type="button" id="btn-publish" style="display:none;height:44px;font-size:14px"></button>
+<span class="muted" id="publish-help" style="display:none">공개하면 응모자가 응모 화면이나 저장한 링크로 결과를 보게 되고, 새 응모는 마감돼요.</span>
+</div>
+
+<div class="panel">
+<h2>선물 수령 확인</h2>
+<span class="muted" style="font-size:13px">당첨 화면의 응모 번호를 입력하세요</span>
+<form id="recv-form" style="display:flex;gap:8px">
+<label for="rc" class="sr">응모 번호</label>
+<input id="rc" class="input" type="text" placeholder="XM-0127" style="flex:1;min-width:0;height:44px;font-size:15px;text-transform:uppercase">
+<button class="btn-big btn-dark" type="submit" style="width:auto;padding:0 16px;height:44px;font-size:14px;white-space:nowrap">수령 처리</button>
+</form>
+<span class="msg" id="recv-msg" role="status"></span>
+</div>
+
+<div class="panel">
+<h2>이벤트 설정</h2>
+<div style="display:flex;flex-direction:column;gap:8px;font-size:14px" id="settings"></div>
+<span class="muted">바꾸려면 구글 시트의 '설정' 탭에서 값을 고친 뒤 새로고침하세요.</span>
+</div>
+</div>
+</div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var API = (window.APP_CONFIG && window.APP_CONFIG.API_URL) || '';
+  var PW_KEY = 'nurieum_xmas_admin_pw';
+  var data = null, filter = '전체', password = '';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function post(body) {
+    body.password = password;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+  }
+  function dday() {
+    var now = new Date(Date.now() + 9 * 3600000), y = now.getUTCFullYear();
+    var t0 = Date.UTC(y, now.getUTCMonth(), now.getUTCDate()), xm = Date.UTC(y, 11, 25);
+    if (t0 > xm) xm = Date.UTC(y + 1, 11, 25);
+    var d = Math.round((xm - t0) / 86400000);
+    return d === 0 ? 'D-DAY' : 'D-' + d;
+  }
+
+  /* 로그인 */
+  $('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    password = $('pw').value;
+    login();
+  });
+  function login() {
+    var btn = $('btn-login');
+    btn.disabled = true; btn.textContent = '확인 중…';
+    post({ action: 'admin_list' }).then(function (r) {
+      if (!r.ok) { $('login-msg').textContent = r.error || '로그인하지 못했어요.'; sessionStorage.removeItem(PW_KEY); return; }
+      sessionStorage.setItem(PW_KEY, password);
+      $('login').style.display = 'none';
+      $('app').style.display = 'flex';
+      render(r);
+    }).catch(function () { $('login-msg').textContent = '연결이 원활하지 않아요.'; })
+      .then(function () { btn.disabled = false; btn.textContent = '들어가기'; });
+  }
+
+  /* 화면 그리기 */
+  function render(r) {
+    data = r;
+    $('k-today').textContent = r.stats.today;
+    $('k-total').textContent = r.stats.total;
+    $('k-people').textContent = r.stats.people;
+    $('k-dday').textContent = dday();
+    var winners = r.entries.filter(function (e) { return e.result === '당첨'; });
+    var st = $('status');
+    var txt = '응모 진행 중', bg = '#E6F0EA', fg = '#1F5A3A';
+    if (winners.length && !r.published) { txt = '추첨 완료 · 공개 전'; bg = '#FBF3DD'; fg = '#7A5A12'; }
+    if (r.published) { txt = '결과 공개 중 · 응모 마감'; bg = '#FBE9EA'; fg = '#9E1F26'; }
+    st.style.background = bg; st.style.color = fg; st.querySelector('span').textContent = txt;
+
+    var f = $('filters');
+    f.querySelectorAll('button').forEach(function (b) { b.remove(); });
+    ['전체'].concat(r.companies).forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn' + (filter === c ? ' on' : ''); b.textContent = c;
+      b.addEventListener('click', function () { filter = c; render(data); });
+      f.appendChild(b);
+    });
+    renderRows();
+
+    var w = $('winners');
+    if (winners.length) {
+      w.style.display = 'flex';
+      w.innerHTML = winners.map(function (e) {
+        return '<div class="winner"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:14px;font-weight:700">' + esc(e.name) + '</span>'
+          + '<span class="muted">' + esc(e.company) + ' · ' + esc(e.dept) + ' · ' + esc(e.id) + '</span></div>'
+          + '<span class="tag ' + (e.received ? 't-got' : 't-wait') + '">' + (e.received ? '수령 완료' : '미수령') + '</span></div>';
+      }).join('');
+      $('btn-draw').textContent = '다시 추첨하기';
+      $('btn-publish').style.display = 'block';
+      $('publish-help').style.display = 'block';
+      $('btn-publish').textContent = r.published ? '결과 숨기기 (응모 다시 열기)' : '결과 공개하기';
+      $('btn-publish').className = 'btn-big ' + (r.published ? 'btn-outline' : 'btn-dark');
+    } else {
+      w.style.display = 'none';
+      $('btn-draw').textContent = '추첨하기';
+      $('btn-publish').style.display = 'none';
+      $('publish-help').style.display = 'none';
+    }
+    var s = r.settings;
+    $('settings').innerHTML = [['당첨자 발표', s.announceDate], ['경품', s.prize], ['수령 장소', s.place], ['수령 기간', s.period]].map(function (kv) {
+      return '<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted)">' + kv[0] + '</span><span style="font-weight:500;text-align:right">' + esc(kv[1] || '-') + '</span></div>';
+    }).join('');
+  }
+  function visibleRows() {
+    var q = $('q').value.trim().toLowerCase();
+    return data.entries.filter(function (e) {
+      if (filter !== '전체' && e.company !== filter) return false;
+      return !q || (e.name + e.dept + e.id).toLowerCase().indexOf(q) >= 0;
+    }).slice().reverse();
+  }
+  function renderRows() {
+    var rows = visibleRows();
+    var drawn = data.entries.some(function (e) { return e.result === '당첨'; });
+    $('rows').innerHTML = rows.map(function (e) {
+      var tag = !drawn ? '<span class="tag t-none">추첨 전</span>' : e.result === '당첨' ? '<span class="tag t-win">당첨</span>' : '<span class="tag t-none">다음 기회에</span>';
+      return '<tr><td style="color:var(--muted)">' + esc(e.time) + '</td><td style="font-weight:500">' + esc(e.id) + '</td><td>' + esc(e.company) + '</td><td>' + esc(e.dept) + '</td><td>' + esc(e.name) + '</td><td>' + tag + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" style="color:var(--muted);text-align:center;padding:32px">응모 내역이 없어요</td></tr>';
+    $('row-count').textContent = rows.length + '건 표시';
+  }
+  $('q').addEventListener('input', function () { if (data) renderRows(); });
+
+  /* 새로고침 */
+  $('btn-refresh').addEventListener('click', function () {
+    post({ action: 'admin_list' }).then(function (r) { if (r.ok) render(r); else alert(r.error); });
+  });
+
+  /* CSV */
+  $('btn-csv').addEventListener('click', function () {
+    if (!data) return;
+    var lines = [['응모번호', '응모일시', '그룹사', '부서', '이름', '결과', '수령']].concat(data.entries.map(function (e) {
+      return [e.id, e.time, e.company, e.dept, e.name, e.result, e.received ? 'Y' : ''];
+    })).map(function (r) { return r.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(','); });
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = '크리스마스라떼_응모현황.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* 추첨 */
+  $('dec').addEventListener('click', function () { $('count').value = Math.max(1, (parseInt($('count').value, 10) || 1) - 1); });
+  $('inc').addEventListener('click', function () { $('count').value = Math.min(500, (parseInt($('count').value, 10) || 0) + 1); });
+  $('btn-draw').addEventListener('click', function () {
+    var n = parseInt($('count').value, 10) || 1;
+    var again = data && data.entries.some(function (e) { return e.result === '당첨'; });
+    if (!confirm(again ? '기존 당첨 결과와 수령 기록이 지워지고 ' + n + '명을 새로 뽑아요. 진행할까요?' : n + '명을 추첨할까요?')) return;
+    var btn = $('btn-draw'); btn.disabled = true;
+    post({ action: 'admin_draw', count: n, dedup: $('dedup').checked }).then(function (r) {
+      if (!r.ok) { alert(r.error); return; }
+      render(r);
+    }).catch(function () { alert('연결이 원활하지 않아요.'); }).then(function () { btn.disabled = false; });
+  });
+  $('btn-publish').addEventListener('click', function () {
+    var next = !data.published;
+    if (next && !confirm('결과를 공개하면 응모가 마감되고 응모자가 결과를 볼 수 있어요. 공개할까요?')) return;
+    var btn = $('btn-publish'); btn.disabled = true;
+    post({ action: 'admin_publish', value: next }).then(function (r) {
+      if (!r.ok) { alert(r.error); return; }
+      render(r);
+    }).catch(function () { alert('연결이 원활하지 않아요.'); }).then(function () { btn.disabled = false; });
+  });
+
+  /* 수령 */
+  $('recv-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = $('rc').value.trim().toUpperCase();
+    var m = $('recv-msg');
+    if (!id) { m.style.color = '#9E1F26'; m.textContent = '응모 번호를 입력해 주세요.'; return; }
+    post({ action: 'admin_receive', id: id }).then(function (r) {
+      if (!r.ok) { m.style.color = '#9E1F26'; m.textContent = r.error; return; }
+      m.style.color = '#1F5A3A'; m.textContent = r.message || '수령 처리했어요.';
+      $('rc').value = '';
+      render(r);
+    }).catch(function () { m.style.color = '#9E1F26'; m.textContent = '연결이 원활하지 않아요.'; });
+  });
+
+  /* 시작 */
+  if (!API || API.indexOf('여기에') >= 0) { $('login-msg').textContent = 'config.js에 앱스크립트 주소를 넣어 주세요.'; return; }
+  var savedPw = sessionStorage.getItem(PW_KEY);
+  if (savedPw) { password = savedPw; login(); }
+})();
+</script>
+</body>
+</html>
