@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1E2F2B">
+<meta name="theme-color" content="#16402F">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="크리스마스 라떼">
 <title>누리이음 CAFE · 크리스마스 라떼</title>
@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Gowun+Batang:wght@700&family=Playfair+Display:ital,wght@1,500&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
-:root{--green:#1E2F2B;--green2:#2B413B;--line:#3A524B;--cream:#F1E6D2;--gold:#E3C77A;--red:#B8282F;--sub:#DCD3C2;--muted:#AEB9B2;--brown:#5C5247}
+:root{--green:#16402F;--green2:#1F5240;--line:#2E6450;--cream:#F1E6D2;--gold:#E3C77A;--red:#B8282F;--sub:#DCD3C2;--muted:#AEB9B2;--brown:#5C5247}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--green);color:#fff;font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 button,input,select{font-family:inherit}
@@ -25,11 +25,11 @@ h1{margin:0;font-family:'Gowun Batang',serif;font-size:28px;font-weight:700;line
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:13px;color:var(--sub)}
 .input{width:100%;height:48px;border:none;border-radius:12px;padding:0 14px;font-size:16px;color:var(--green);background:var(--cream);-webkit-appearance:none;appearance:none}
-select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231E2F2B' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2316402F' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
 .input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--red)}
 .input::placeholder{color:#8A7E6E}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.agree{display:flex;align-items:center;gap:10px;min-height:36px;font-size:13px;color:var(--sub);cursor:pointer}
+.agree{display:flex;align-items:center;gap:10px;min-height:32px;font-size:13px;color:var(--sub);cursor:pointer}
 .agree input{width:20px;height:20px;margin:0;accent-color:var(--red);flex-shrink:0}
 .err{font-size:13px;color:#F2A3A6;min-height:0}
 .btn{height:52px;border:none;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer;width:100%}
@@ -62,28 +62,29 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .sheet{width:100%;max-width:390px;background:var(--cream);color:var(--green);border-radius:16px;padding:24px 22px 12px;display:flex;flex-direction:column;gap:12px}
 .toast{margin:0;padding:12px 14px;border-radius:10px;background:#FBF7EF;font-size:13px;line-height:1.6;white-space:pre-line;display:none}
 .loading{align-items:center;justify-content:center;color:var(--muted);font-size:14px}
-.admin-link{position:absolute;top:8px;right:6px;z-index:2;padding:12px 10px;font-size:12px;color:#7D8C86;text-decoration:none;letter-spacing:.5px}
+.brand-pill{position:absolute;left:16px;top:16px;padding:6px 12px;border-radius:999px;background:rgba(22,64,47,.72);font-size:11px;font-weight:500;letter-spacing:3px;color:var(--gold)}
+.admin-link{position:absolute;top:8px;right:8px;z-index:2;padding:12px 10px;font-size:12px;color:#7D8C86;text-decoration:none;letter-spacing:.5px}
 .admin-link:active{color:var(--cream)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
 <body>
 <div class="app">
-<a class="admin-link" href="admin.html">관리자</a>
+<a class="admin-link" id="admin-link" href="admin.html">관리자</a>
 
 <section class="screen loading on" id="s-loading"><span id="loading-text">불러오는 중…</span></section>
 
-<section class="screen" id="s-form" style="padding:20px 20px 16px">
-<div class="eyebrow">NURIEUM CAFE</div>
-<div style="position:relative;margin-top:14px">
-<div style="border-radius:16px;overflow:hidden;height:260px"><img src="images/latte.jpg" alt="크리스마스 라떼" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"></div>
+<section class="screen" id="s-form" style="padding:0 0 16px">
+<div style="position:relative">
+<div style="width:100%;aspect-ratio:1/1"><img src="images/latte.jpg" alt="크리스마스 라떼" style="width:100%;height:100%;display:block"></div>
+<span class="brand-pill">NURIEUM CAFE</span>
 <div class="ribbon"><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" fill="#E3C77A"/></svg><span>Christmas Latte</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z" fill="#E3C77A"/></svg></div>
 </div>
-<div style="margin-top:38px">
-<h1>오늘 커피는<br>크리스마스 맛이에요</h1>
-<p class="lead" style="margin-top:8px;line-height:1.5">양말을 걸면 산타가 찾아갈지도 몰라요</p>
+<div style="margin-top:34px;padding:0 20px">
+<h1 style="font-size:26px">오늘 커피는<br>크리스마스 맛이에요</h1>
+<p class="lead" style="margin-top:6px;line-height:1.5">양말을 걸면 산타가 찾아갈지도 몰라요</p>
 </div>
-<form id="entry-form" novalidate style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px">
+<form id="entry-form" novalidate style="margin:14px 20px 0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px">
 <div class="field"><label for="f-company">그룹사</label><select id="f-company" class="input"><option value="">선택해 주세요</option></select></div>
 <div class="row2">
 <div class="field"><label for="f-dept">부서</label><input id="f-dept" class="input" type="text" placeholder="경영지원팀" maxlength="40" autocomplete="organization-title"></div>
@@ -91,7 +92,7 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 </div>
 <label class="agree"><input id="f-agree" type="checkbox"><span>개인정보 수집·이용 동의 (당첨 안내용, 종료 후 파기)</span></label>
 <span class="err" id="form-err" role="alert"></span>
-<button class="btn btn-red" type="submit" id="btn-enter">응모하기</button>
+<button class="btn btn-red" type="submit" id="btn-enter" style="height:50px">응모하기</button>
 </form>
 </section>
 
@@ -106,7 +107,7 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 <span class="sep" aria-hidden="true"></span>
 <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="k">크리스마스까지</span><span class="d js-dday"></span></div>
 </div>
-<button class="btn btn-gold" type="button" id="btn-save" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>결과 확인 링크 저장</button>
+<button class="btn btn-gold" type="button" id="btn-save" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>결과 확인 링크 저장</button>
 <div style="text-align:center"><button class="link" type="button" id="btn-other">응모 화면으로</button></div>
 </div>
 </section>
@@ -138,7 +139,7 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 <div style="margin-top:auto;width:100%;padding:24px 24px 0">
 <div class="paper">
 <span style="font-size:26px;line-height:1.2">To. <span class="js-name"></span>님</span>
-<span style="font-size:23px;line-height:1.35;color:#3D3A33">올 한 해 정말 수고 많았어요.<br>따뜻한 라떼처럼 포근한 연말 보내요!</span>
+<span style="font-size:23px;line-height:1.35;color:#3D3A33">올 한 해 정말 수고 많았어요.<br>딸기처럼 달콤한 연말 보내요!</span>
 <span style="font-size:23px;line-height:1.2;color:var(--red);align-self:flex-end">- 산타가</span>
 </div>
 </div>
@@ -184,6 +185,7 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 
   function show(id) {
     document.querySelectorAll('.screen').forEach(function (el) { el.classList.toggle('on', el.id === id); });
+    $('admin-link').style.color = id === 's-form' ? '#F1E6D2' : '#7D8C86';
     window.scrollTo(0, 0);
   }
   function fail(msg) { $('error-text').textContent = msg; show('s-error'); }
@@ -214,8 +216,8 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
   }
 
   /* ---------- 양말 그림 ---------- */
-  var SIDE = '<g transform="translate(62 44) scale(0.75)"><path d="M28 0 v14" stroke="#E3C77A" stroke-width="2"/><rect x="6" y="14" width="56" height="26" rx="6" fill="#3A524B"/><path d="M10 40 V120 Q10 150 40 154 L82 160 Q104 162 104 140 Q104 122 82 118 L58 112 V40 Z" fill="#2B413B" stroke="#3A524B" stroke-width="2"/></g>'
-    + '<g transform="translate(262 44) scale(0.75)"><path d="M28 0 v14" stroke="#E3C77A" stroke-width="2"/><rect x="6" y="14" width="56" height="26" rx="6" fill="#3A524B"/><path d="M10 40 V120 Q10 150 40 154 L82 160 Q104 162 104 140 Q104 122 82 118 L58 112 V40 Z" fill="#2B413B" stroke="#3A524B" stroke-width="2"/></g>';
+  var SIDE = '<g transform="translate(62 44) scale(0.75)"><path d="M28 0 v14" stroke="#E3C77A" stroke-width="2"/><rect x="6" y="14" width="56" height="26" rx="6" fill="#2E6450"/><path d="M10 40 V120 Q10 150 40 154 L82 160 Q104 162 104 140 Q104 122 82 118 L58 112 V40 Z" fill="#1F5240" stroke="#2E6450" stroke-width="2"/></g>'
+    + '<g transform="translate(262 44) scale(0.75)"><path d="M28 0 v14" stroke="#E3C77A" stroke-width="2"/><rect x="6" y="14" width="56" height="26" rx="6" fill="#2E6450"/><path d="M10 40 V120 Q10 150 40 154 L82 160 Q104 162 104 140 Q104 122 82 118 L58 112 V40 Z" fill="#1F5240" stroke="#2E6450" stroke-width="2"/></g>';
   function sock(y, extra) {
     return '<g transform="translate(130 ' + y + ')">' + (extra || '') + '<path d="M48 0 v' + (y === 50 ? 16 : 20) + '" stroke="#E3C77A" stroke-width="2"/>'
       + '<rect x="8" y="' + (y === 50 ? 16 : 22) + '" width="84" height="38" rx="10" fill="#F1E6D2"/>'
