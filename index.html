@@ -48,7 +48,7 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .info .d{font-size:17px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
 .info .sep{width:1px;height:36px;background:var(--line)}
 .stage{position:relative;width:100%;height:300px}
-.stage svg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
+.stage>svg{position:absolute;left:50%;top:0;transform:translateX(-50%)}
 .tag{position:absolute;left:50%;transform:translateX(-50%);width:84px;height:38px;margin-left:-15px;display:flex;align-items:center;justify-content:center;padding:0 6px;font-family:'Nanum Pen Script',cursive;color:var(--red);white-space:nowrap;overflow:hidden}
 .dot{position:absolute;border-radius:50%}
 .ribbon{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;height:44px;padding:0 34px;background:var(--red);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);white-space:nowrap}
@@ -65,6 +65,26 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 .brand-pill{position:absolute;left:16px;top:16px;padding:6px 12px;border-radius:999px;background:rgba(22,64,47,.72);font-size:11px;font-weight:500;letter-spacing:3px;color:var(--gold)}
 .admin-link{position:absolute;top:8px;right:8px;z-index:2;padding:12px 10px;font-size:12px;color:#7D8C86;text-decoration:none;letter-spacing:.5px}
 .admin-link:active{color:var(--cream)}
+.wall-row{position:relative;height:170px}
+.wall-row svg.rope{position:absolute;left:0;top:0}
+.wsock{position:absolute;top:14px;width:25%;display:flex;flex-direction:column;align-items:center}
+.wsock svg{transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite}
+.wsock:nth-child(odd) svg{animation-delay:-1.6s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.wsock svg{animation:none}}
+.tag2{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box;font-family:'Nanum Pen Script',cursive;color:#B8282F;white-space:nowrap;overflow:hidden}
+.sway-one svg{transform-origin:35% 0;animation:sway 4s ease-in-out infinite}
+.wsock.me svg{animation:sway 3.2s ease-in-out infinite,glow 2.4s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 4px rgba(246,215,122,.55)) drop-shadow(0 0 10px rgba(246,215,122,.35))}50%{filter:drop-shadow(0 0 8px rgba(246,215,122,.95)) drop-shadow(0 0 22px rgba(246,215,122,.6))}}
+.tw{position:absolute;width:10px;height:10px;background:#FFF3C4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.8s ease-in-out infinite;pointer-events:none}
+.tw.t1{left:14%;top:6px}.tw.t2{right:12%;top:38px;width:7px;height:7px;animation-delay:-.6s}.tw.t3{left:20%;top:78px;width:8px;height:8px;animation-delay:-1.2s}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.wsock.me svg,.tw{animation:none}}
+.snow{position:absolute;border-radius:50%;background:#fff;opacity:.5;pointer-events:none}
+.wsock .co{margin-top:2px;font-family:'Nanum Pen Script',cursive;font-size:15px;line-height:1.1;letter-spacing:0;color:#9DB5A9;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.wsock .nm{font-family:'Nanum Pen Script',cursive;font-size:21px;line-height:1.1;font-weight:400;letter-spacing:1px;color:var(--cream);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.wsock.me .nm{color:var(--gold);font-weight:700}
+.btn-ghost{background:transparent;border:1.5px solid var(--gold);color:var(--gold);font-size:15px;height:48px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>
 </head>
@@ -108,6 +128,7 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="k">크리스마스까지</span><span class="d js-dday"></span></div>
 </div>
 <button class="btn btn-gold" type="button" id="btn-save" style="margin-top:12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16402F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>결과 확인 링크 저장</button>
+<button class="btn btn-ghost" type="button" id="btn-wall" style="margin-top:10px">다른 사람들 양말 구경하기</button>
 <div style="text-align:center"><button class="link" type="button" id="btn-other">응모 화면으로</button></div>
 </div>
 </section>
@@ -160,6 +181,16 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 </form>
 </section>
 
+<section class="screen" id="s-wall" style="padding:48px 0 24px">
+<div class="eyebrow">NURIEUM CAFE</div>
+<h1 style="margin-top:16px">산타의 배달 목록</h1>
+<p class="lead" id="wall-count" style="font-family:'Nanum Pen Script',cursive;font-size:22px;line-height:1.3">양말을 불러오는 중…</p>
+<div id="wall" style="position:relative;margin-top:20px;width:100%"></div>
+<div style="padding:16px 24px 0;display:flex;flex-direction:column;gap:6px">
+<button class="btn btn-gold" type="button" id="btn-wall-back">내 양말로 돌아가기</button>
+</div>
+</section>
+
 <section class="screen loading" id="s-error" style="padding:24px;text-align:center"><span id="error-text"></span></section>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
@@ -205,14 +236,24 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
   function load() { try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; } }
   function store(v) { try { localStorage.setItem(LS_KEY, JSON.stringify(v)); } catch (e) {} }
   function clearStore() { try { localStorage.removeItem(LS_KEY); } catch (e) {} }
+  var MY_KEY = 'nurieum_xmas_my_ids_v1';
+  function myIds() { try { return JSON.parse(localStorage.getItem(MY_KEY) || '[]'); } catch (e) { return []; } }
+  function addMyId(id) { var a = myIds(); if (id && a.indexOf(id) < 0) a.push(id); try { localStorage.setItem(MY_KEY, JSON.stringify(a)); } catch (e) {} return a.length; }
 
-  function apiGet(params) {
+  function timed(p, ms) {
+    return new Promise(function (res, rej) {
+      var t = setTimeout(function () { rej(new Error('timeout')); }, ms);
+      p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); });
+    });
+  }
+  function apiGet(params, noRetry) {
     var q = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
-    return fetch(API + '?' + q).then(function (r) { return r.json(); });
+    return timed(fetch(API + '?' + q, { cache: 'no-store' }).then(function (r) { return r.json(); }), 12000)
+      .catch(function (e) { if (noRetry) throw e; return apiGet(params, true); });
   }
   function apiPost(body) {
-    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json(); });
+    return timed(fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); }), 20000);
   }
 
   /* ---------- 양말 그림 ---------- */
@@ -242,19 +283,34 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     el.textContent = shown;
     return el;
   }
-  function drawStage(id, kind, name) {
-    var stage = $(id);
-    var svg;
+  function drawStage(id, kind, name, sockId) {
+    var stage = $(id), key = sockId || ('N' + name);
+    var H0 = kind === 'done' ? 300 : 290;
+    var rope = kind === 'done'
+      ? '<path d="M-10 24 Q195 80 400 24" stroke="#E3C77A" stroke-width="2"/><circle cx="40" cy="36" r="5" fill="#B8282F"/><circle cx="135" cy="52" r="5" fill="#E3C77A"/><circle cx="255" cy="52" r="5" fill="#E3C77A"/><circle cx="350" cy="36" r="5" fill="#B8282F"/>'
+      : '<path d="M-10 18 Q195 60 400 18" stroke="#E3C77A" stroke-width="2"/>' + (kind === 'win' ? STARS : '');
+    var top = kind === 'done' ? 50 : 38, bw = 150, bh = 228;
+    var html = '<div style="position:absolute;left:50%;top:0;width:390px;height:' + H0 + 'px;transform:translateX(-50%)">'
+      + '<svg width="390" height="' + H0 + '" viewBox="0 0 390 ' + H0 + '" fill="none" aria-hidden="true" style="position:absolute;left:0;top:0">' + rope + '</svg>';
     if (kind === 'done') {
-      svg = '<svg width="390" height="300" viewBox="0 0 390 300" fill="none" aria-hidden="true"><path d="M-10 24 Q195 80 400 24" stroke="#E3C77A" stroke-width="2"/>'
-        + '<circle cx="40" cy="36" r="5" fill="#B8282F"/><circle cx="135" cy="52" r="5" fill="#E3C77A"/><circle cx="255" cy="52" r="5" fill="#E3C77A"/><circle cx="350" cy="36" r="5" fill="#B8282F"/>'
-        + SIDE + sock(50) + '</svg>';
-    } else {
-      svg = '<svg width="390" height="290" viewBox="0 0 390 290" fill="none" aria-hidden="true"><path d="M-10 18 Q195 60 400 18" stroke="#E3C77A" stroke-width="2"/>'
-        + (kind === 'win' ? STARS : '') + sock(38, kind === 'win' ? GIFT : NOTE) + '</svg>';
+      html += '<div style="position:absolute;left:44px;top:45px;opacity:.5">' + sockSVG('L' + (seedOf(key) % 9973 + 11), false, id + 'L', 86, 130, '') + '</div>'
+        + '<div style="position:absolute;left:262px;top:46px;opacity:.5">' + sockSVG('R' + (seedOf(key) % 7919 + 29), false, id + 'R', 86, 130, '') + '</div>';
     }
-    stage.innerHTML = svg;
-    stage.appendChild(tagHtml(name, kind === 'done' ? 66 : 60));
+    var extra = kind === 'win' ? GIFT : kind === 'lose' ? NOTE : '';
+    html += '<div class="sway-one" style="position:absolute;left:120px;top:' + top + 'px">' + sockSVG(key, false, id + 'C', bw, bh, extra) + '</div></div>';
+    stage.innerHTML = html;
+    var n = String(name || '').trim();
+    var t = document.createElement('div');
+    t.className = 'tag2';
+    var cuff = SOCKS[seedOf(key) % SOCKS.length].cuff;
+    t.style.color = cuff === '#D9454B' ? '#FFFFFF' : '#B8282F';
+    t.style.left = (120 + (18 / 166) * bw) + 'px';
+    t.style.top = (top + (32 / 252) * bh) + 'px';
+    t.style.width = ((82 / 166) * bw) + 'px';
+    t.style.height = ((42 / 252) * bh) + 'px';
+    t.style.fontSize = (n.length <= 3 ? 24 : n.length === 4 ? 20 : 16) + 'px';
+    t.textContent = n.length > 6 ? n.slice(0, 5) + '…' : n;
+    stage.firstChild.appendChild(t);
   }
 
   /* ---------- 화면 채우기 ---------- */
@@ -262,10 +318,12 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     document.querySelectorAll('.js-announce').forEach(function (el) { el.textContent = config.announceDate || '추후 안내'; });
     document.querySelectorAll('.js-dday').forEach(function (el) { el.textContent = dday(); });
     ['f-company', 'l-company'].forEach(function (sid) {
-      var sel = $(sid);
-      config.companies.forEach(function (c) {
+      var sel = $(sid), cur = sel.value;
+      while (sel.options.length > 1) sel.remove(1);
+      (config.companies || []).forEach(function (c) {
         var o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o);
       });
+      if (cur) sel.value = cur;
     });
   }
   function setName(name) {
@@ -273,8 +331,9 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
   }
   function showDone(entry, duplicate) {
     setName(entry.name);
-    $('done-badge').textContent = duplicate ? '오늘은 이미 응모했어요' : '응모 완료';
-    drawStage('done-stage', 'done', entry.name);
+    var cnt = entry.count || 0;
+    $('done-badge').textContent = duplicate ? '오늘은 이미 응모했어요' : (cnt > 1 ? cnt + '번째 양말을 걸었어요' : '응모 완료');
+    drawStage('done-stage', 'done', entry.name, entry.id || (saved && saved.id));
     show('s-done');
   }
   function showResult(r) {
@@ -286,11 +345,11 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
       $('w-period').textContent = r.period || '-';
       $('w-id').textContent = r.id || '';
       $('w-guide').textContent = r.received ? '선물을 받으셨어요. 즐거운 크리스마스 보내세요' : '이 화면을 카운터에 보여주세요';
-      drawStage('win-stage', 'win', r.name);
+      drawStage('win-stage', 'win', r.name, (saved && saved.id) || r.id);
       show('s-win');
     } else if (r.status === 'lose') {
       setName(r.name);
-      drawStage('lose-stage', 'lose', r.name);
+      drawStage('lose-stage', 'lose', r.name, saved && saved.id);
       show('s-lose');
     } else if (r.status === 'pending') {
       showDone({ name: r.name }, false);
@@ -319,9 +378,10 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
         if (!r.ok) { err.textContent = r.error || '응모하지 못했어요. 다시 시도해 주세요.'; return; }
         saved = { id: r.id, k: r.token, name: r.name, company: r.company, dept: r.dept, date: r.date };
         store(saved);
+        saved.count = addMyId(r.id);
         showDone(saved, r.duplicate);
       })
-      .catch(function () { err.textContent = '연결이 원활하지 않아요. 다시 시도해 주세요.'; })
+      .catch(function () { err.textContent = '연결이 느려요. 잠시 후 다시 눌러 주세요.'; })
       .then(function () { btn.disabled = false; btn.textContent = '응모하기'; });
   });
   ['f-company', 'f-dept', 'f-name', 'f-agree'].forEach(function (id) {
@@ -385,39 +445,150 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
     if (v.name) $('f-name').value = v.name;
   }
 
+  /* ---------- 모두의 양말 ---------- */
+  var wallTimer = null, wallFrom = 's-done';
+  var SOCKS = [
+    { body: '#D9454B', cuff: '#FFFFFF', pat: '#FFFFFF' },
+    { body: '#3E8A66', cuff: '#FFFFFF', pat: '#F6D77A' },
+    { body: '#FFF6EA', cuff: '#D9454B', pat: '#D9454B' },
+    { body: '#F6D77A', cuff: '#FFFFFF', pat: '#D9454B' },
+    { body: '#2E6450', cuff: '#F6B8B8', pat: '#FFFFFF' },
+    { body: '#F28C8C', cuff: '#FFFFFF', pat: '#FFFFFF' },
+    { body: '#B9DCC8', cuff: '#D9454B', pat: '#2E6450' }
+  ];
+  var BODY = 'M18 50 V146 Q18 200 64 206 L112 212 Q148 216 148 184 Q148 156 116 152 L88 148 V50 Z';
+  function seedOf(id) {
+    var str = String(id || ''), n = parseInt(str.replace(/\D/g, ''), 10);
+    if (!n) { n = 7; for (var q = 0; q < str.length; q++) n = (n * 31 + str.charCodeAt(q)) >>> 0; }
+    return (n * 2654435761) >>> 0;
+  }
+  function heart(x, y, r, c) { return '<path d="M' + x + ' ' + (y + r) + ' C' + (x - r * 1.6) + ' ' + (y - r * 0.2) + ' ' + (x - r * 0.6) + ' ' + (y - r * 1.4) + ' ' + x + ' ' + (y - r * 0.5) + ' C' + (x + r * 0.6) + ' ' + (y - r * 1.4) + ' ' + (x + r * 1.6) + ' ' + (y - r * 0.2) + ' ' + x + ' ' + (y + r) + 'Z" fill="' + c + '"/>'; }
+  function pattern(kind, c) {
+    var o = '';
+    if (kind === 0) { for (var y = 70; y < 230; y += 30) o += '<rect x="0" y="' + y + '" width="160" height="13" rx="6" fill="' + c + '"/>'; }
+    else if (kind === 1) { for (var y = 70; y < 230; y += 26) for (var x = 28 + (y % 52 ? 13 : 0); x < 160; x += 26) o += '<circle cx="' + x + '" cy="' + y + '" r="6.5" fill="' + c + '"/>'; }
+    else if (kind === 2) { [[40, 84], [70, 120], [36, 158], [96, 190], [128, 182], [66, 70]].forEach(function (p) { o += heart(p[0], p[1], 8, c); }); }
+    else if (kind === 3) { [[38, 90], [68, 128], [34, 168], [98, 192], [130, 180]].forEach(function (p) { o += '<path d="M' + p[0] + ' ' + (p[1] - 12) + ' l3.5 8.5 8.5 3.5-8.5 3.5-3.5 8.5-3.5-8.5-8.5-3.5 8.5-3.5z" fill="' + c + '"/>'; }); }
+    else if (kind === 4) { o += '<path d="M96 220 Q150 226 148 186 Q148 160 118 154 L104 152 Q94 186 96 220Z" fill="' + c + '"/><path d="M18 170 Q18 208 56 212 L56 178 Q34 178 18 164Z" fill="' + c + '"/>'; }
+    else { [[44, 92], [74, 134], [40, 176], [110, 190]].forEach(function (p) { o += '<g stroke="' + c + '" stroke-width="4" stroke-linecap="round"><path d="M' + (p[0] - 10) + ' ' + p[1] + ' h20 M' + p[0] + ' ' + (p[1] - 10) + ' v20 M' + (p[0] - 7) + ' ' + (p[1] - 7) + ' l14 14 M' + (p[0] + 7) + ' ' + (p[1] - 7) + ' l-14 14"/></g>'; }); }
+    return o;
+  }
+  function charm(k, x, y) {
+    if (k === 0) return '<circle cx="' + x + '" cy="' + y + '" r="12" fill="#FFFFFF"/>';
+    if (k === 1) return '<g><circle cx="' + x + '" cy="' + (y + 4) + '" r="11" fill="#F6D77A"/><rect x="' + (x - 4) + '" y="' + (y - 10) + '" width="8" height="6" rx="2" fill="#E3B54A"/><circle cx="' + x + '" cy="' + (y + 9) + '" r="3" fill="#B88A1E"/></g>';
+    if (k === 2) return '<g fill="#D9454B"><path d="M' + x + ' ' + y + ' l-16 -9 v18z"/><path d="M' + x + ' ' + y + ' l16 -9 v18z"/><circle cx="' + x + '" cy="' + y + '" r="5"/></g>';
+    return '';
+  }
+  function miniSock(id, me, i) { return sockSVG(id, me, 'w' + i, 54, 80, ''); }
+  function sockSVG(id, me, uid, w, h, extra) {
+    var hs = seedOf(id), v = SOCKS[hs % SOCKS.length], kind = (hs >>> 8) % 6, cid = 'sc' + uid;
+    var scallop = '';
+    for (var x = 20; x <= 86; x += 11) scallop += '<circle cx="' + x + '" cy="54" r="7" fill="' + v.cuff + '"/>';
+    var stroke = me ? ' stroke="#F6D77A" stroke-width="8" stroke-linejoin="round"' : '';
+    return '<svg width="' + w + '" height="' + h + '" viewBox="-6 -18 166 252" aria-hidden="true" style="display:block"><defs><clipPath id="' + cid + '"><path d="' + BODY + '"/></clipPath></defs>'
+      + '<path d="M52 -18 v34" stroke="#E3C77A" stroke-width="5"/>'
+      + '<path d="' + BODY + '" fill="' + v.body + '"' + stroke + '/>'
+      + '<g clip-path="url(#' + cid + ')">' + pattern(kind, v.pat) + '</g>' + (extra || '')
+      + '<rect x="12" y="14" width="82" height="42" rx="20" fill="' + v.cuff + '"' + stroke + '/>' + scallop
+      + charm((hs >>> 16) % 4, 92, 22) + '</svg>';
+  }
+  function renderWall(r) {
+    var box = $('wall');
+    if (!r || !r.ok) { if (!$('wall').innerHTML) $('wall-count').textContent = '양말을 불러오지 못했어요. 잠시 후 다시 열어 주세요.'; return; }
+    var mine = myIds(); if (saved && saved.id && mine.indexOf(saved.id) < 0) mine.push(saved.id);
+    var myCount = r.list.filter(function (x) { return mine.indexOf(x.id) >= 0; }).length;
+    $('wall-count').textContent = '지금까지 ' + r.total.toLocaleString() + '개의 양말이 걸렸어요' + (myCount > 1 ? ' · 내 양말 ' + myCount + '개' : '');
+    var list = r.list.slice();
+    var html = ''; seenMe = 0;
+    for (var i = 0; i < list.length; i += 4) {
+      html += '<div class="wall-row"><svg class="rope" width="100%" height="40" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M-10 6 Q200 34 410 6" stroke="#E3C77A" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+      list.slice(i, i + 4).forEach(function (x, j) {
+        var me = mine.indexOf(x.id) >= 0;
+        var top = 14 + Math.round(Math.sin((j + 0.5) / 4 * Math.PI) * 10);
+        html += '<div class="wsock' + (me ? ' me' : '') + '"' + (me && !document.getElementById('my-sock-flag') && (seenMe = (typeof seenMe === 'number' ? seenMe : 0) + 1) === 1 ? ' id="my-sock"' : '') + ' style="left:' + (j * 25) + '%;top:' + (me ? top - 4 : top) + 'px">' + (me ? sockSVG(x.id, false, 'w' + (i + j), 70, 104, '') : miniSock(x.id, false, i + j))
+          + (me ? '<i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i>' : '')
+          + (me ? '<span class="nm" style="margin-top:4px;letter-spacing:0;font-size:23px">' + esc((saved && saved.name) || x.n) + '</span>' : '<span class="co">' + esc(x.c) + '</span><span class="nm">' + esc(x.n) + '</span>') + '</div>';
+      });
+      html += '</div>';
+    }
+    var snow = '';
+    for (var k = 0; k < Math.min(60, Math.ceil(list.length / 4) * 6); k++) {
+      var hs = seedOf('S' + k + 7);
+      snow += '<span class="snow" style="left:' + (hs % 100) + '%;top:' + ((hs >>> 7) % Math.max(160, Math.ceil(list.length / 4) * 160)) + 'px;width:' + (2 + (hs >>> 14) % 3) + 'px;height:' + (2 + (hs >>> 14) % 3) + 'px"></span>';
+    }
+    box.innerHTML = html ? snow + html : '<p class="lead">아직 걸린 양말이 없어요. 첫 번째 양말을 걸어 보세요!</p>';
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var wallScrolled = false, seenMe = 0;
+  function loadWall() {
+    if (!$('wall').innerHTML) { try { var last = JSON.parse(sessionStorage.getItem('nurieum_wall') || 'null'); if (last) renderWall(last); } catch (e) {} }
+    apiGet({ action: 'wall' }).then(function (r) {
+      if (r && r.ok) { try { sessionStorage.setItem('nurieum_wall', JSON.stringify(r)); } catch (e) {} }
+      renderWall(r);
+      var el = document.getElementById('my-sock');
+      if (el && !wallScrolled) { wallScrolled = true; setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 300); }
+    }).catch(function () { renderWall(null); });
+  }
+  function showWall(from) {
+    wallFrom = from || 's-done';
+    wallScrolled = false;
+    $('btn-wall-back').textContent = saved && saved.id ? '내 양말로 돌아가기' : '응모하러 가기';
+    show('s-wall');
+    loadWall();
+    clearInterval(wallTimer);
+    wallTimer = setInterval(function () { if ($('s-wall').classList.contains('on')) loadWall(); else clearInterval(wallTimer); }, 30000);
+  }
+  $('btn-wall').addEventListener('click', function () { showWall('s-done'); });
+  $('btn-wall-back').addEventListener('click', function () {
+    clearInterval(wallTimer);
+    if (saved && saved.id && wallFrom === 's-done') { show('s-done'); return; }
+    show(config.published ? 's-lookup' : 's-form');
+  });
+
   /* ---------- 시작 ---------- */
-  function start() {
-    if (!API || API.indexOf('여기에') >= 0) { fail('config.js에 앱스크립트 주소를 넣어 주세요.'); return; }
-    apiGet({ action: 'config' }).then(function (c) {
-      if (!c.ok) { fail(c.error || '설정을 불러오지 못했어요.'); return; }
-      config = c;
-      fillCommon();
-      var p = new URLSearchParams(location.search);
-      saved = load();
-      if (p.get('id') && p.get('k')) {
-        if (!saved || saved.id !== p.get('id')) saved = { id: p.get('id'), k: p.get('k') };
-        store(saved);
-      }
-      if (saved && saved.id && saved.k) {
-        if (config.published || !saved.name) {
-          apiGet({ action: 'result', id: saved.id, k: saved.k }).then(function (r) {
-            if (r.ok && r.status === 'pending') {
-              saved.name = r.name; store(saved);
-              if (!p.get('id')) { prefill(saved); show('s-form'); return; }
-              showDone(saved, false); return;
-            }
-            if (r.ok && r.status === 'notfound') { clearStore(); saved = null; show(config.published ? 's-lookup' : 's-form'); return; }
-            showResult(r);
-          }).catch(function () { fail('연결이 원활하지 않아요. 잠시 후 다시 열어 주세요.'); });
-          return;
-        }
-        if (p.get('id')) { showDone(saved, false); return; }
-        prefill(saved);
-        show('s-form');
+  var CFG_KEY = 'nurieum_xmas_cfg_v1';
+  function route() {
+    var p = new URLSearchParams(location.search);
+    saved = load();
+    if (p.get('wall')) { showWall('s-form'); return; }
+    if (p.get('id') && p.get('k')) {
+      if (!saved || saved.id !== p.get('id')) saved = { id: p.get('id'), k: p.get('k') };
+      store(saved);
+    }
+    if (saved && saved.id && saved.k) {
+      if (config.published || !saved.name) {
+        if (!$('s-done').classList.contains('on')) { $('loading-text').textContent = '양말을 찾는 중…'; show('s-loading'); }
+        apiGet({ action: 'result', id: saved.id, k: saved.k }).then(function (r) {
+          if (r.ok && r.status === 'pending') {
+            saved.name = r.name; store(saved);
+            if (!p.get('id')) { prefill(saved); show('s-form'); return; }
+            showDone(saved, false); return;
+          }
+          if (r.ok && r.status === 'notfound') { clearStore(); saved = null; show(config.published ? 's-lookup' : 's-form'); return; }
+          showResult(r);
+        }).catch(function () { fail('연결이 원활하지 않아요. 잠시 후 다시 열어 주세요.'); });
         return;
       }
-      show(config.published ? 's-lookup' : 's-form');
-    }).catch(function () { fail('연결이 원활하지 않아요. 잠시 후 다시 열어 주세요.'); });
+      if (p.get('id')) { showDone(saved, false); return; }
+      prefill(saved);
+      show('s-form');
+      return;
+    }
+    show(config.published ? 's-lookup' : 's-form');
+  }
+  function start() {
+    if (!API || API.indexOf('여기에') >= 0) { fail('config.js에 앱스크립트 주소를 넣어 주세요.'); return; }
+    var cached = null;
+    try { cached = JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); } catch (e) {}
+    if (cached && cached.ok) { config = cached; fillCommon(); route(); }
+    apiGet({ action: 'config' }).then(function (c) {
+      if (!c || !c.ok) { if (!cached) fail((c && c.error) || '설정을 불러오지 못했어요.'); return; }
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {}
+      var before = cached && cached.ok ? cached : null;
+      config = c;
+      fillCommon();
+      if (!before || before.published !== c.published) route();
+    }).catch(function () { if (!cached) fail('연결이 원활하지 않아요. 잠시 후 다시 열어 주세요.'); });
   }
   start();
 })();
