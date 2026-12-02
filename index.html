@@ -73,13 +73,13 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
 @keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @media (prefers-reduced-motion:reduce){.wsock svg{animation:none}}
 .tag2{position:absolute;display:flex;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box;font-family:'Nanum Pen Script',cursive;color:#B8282F;white-space:nowrap;overflow:hidden}
-.sway-one svg{transform-origin:35% 0;animation:sway 4s ease-in-out infinite}
-.wsock.me svg{animation:sway 3.2s ease-in-out infinite,glow 2.4s ease-in-out infinite}
-@keyframes glow{0%,100%{filter:drop-shadow(0 0 4px rgba(246,215,122,.55)) drop-shadow(0 0 10px rgba(246,215,122,.35))}50%{filter:drop-shadow(0 0 8px rgba(246,215,122,.95)) drop-shadow(0 0 22px rgba(246,215,122,.6))}}
-.tw{position:absolute;width:10px;height:10px;background:#FFF3C4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.8s ease-in-out infinite;pointer-events:none}
+.wsock svg{position:relative;z-index:1}
+.halo{position:absolute;left:50%;top:-6px;width:120px;height:132px;margin-left:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,140,.75),rgba(246,215,122,.32) 55%,rgba(246,215,122,0));animation:halo 2.4s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes halo{0%,100%{opacity:.55;-webkit-transform:scale(.9);transform:scale(.9)}50%{opacity:1;-webkit-transform:scale(1.08);transform:scale(1.08)}}
+.tw{position:absolute;z-index:2;width:10px;height:10px;background:#FFF3C4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 1.8s ease-in-out infinite;pointer-events:none}
 .tw.t1{left:14%;top:6px}.tw.t2{right:12%;top:38px;width:7px;height:7px;animation-delay:-.6s}.tw.t3{left:20%;top:78px;width:8px;height:8px;animation-delay:-1.2s}
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
-@media (prefers-reduced-motion:reduce){.wsock.me svg,.tw{animation:none}}
+@media (prefers-reduced-motion:reduce){.halo,.tw{animation:none}}
 .snow{position:absolute;border-radius:50%;background:#fff;opacity:.5;pointer-events:none}
 .wsock .co{margin-top:2px;font-family:'Nanum Pen Script',cursive;font-size:15px;line-height:1.1;letter-spacing:0;color:#9DB5A9;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .wsock .nm{font-family:'Nanum Pen Script',cursive;font-size:21px;line-height:1.1;font-weight:400;letter-spacing:1px;color:var(--cream);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -505,7 +505,7 @@ select.input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w
       list.slice(i, i + 4).forEach(function (x, j) {
         var me = mine.indexOf(x.id) >= 0;
         var top = 14 + Math.round(Math.sin((j + 0.5) / 4 * Math.PI) * 10);
-        html += '<div class="wsock' + (me ? ' me' : '') + '"' + (me && !document.getElementById('my-sock-flag') && (seenMe = (typeof seenMe === 'number' ? seenMe : 0) + 1) === 1 ? ' id="my-sock"' : '') + ' style="left:' + (j * 25) + '%;top:' + (me ? top - 4 : top) + 'px">' + (me ? sockSVG(x.id, false, 'w' + (i + j), 70, 104, '') : miniSock(x.id, false, i + j))
+        html += '<div class="wsock' + (me ? ' me' : '') + '"' + (me && !document.getElementById('my-sock-flag') && (seenMe = (typeof seenMe === 'number' ? seenMe : 0) + 1) === 1 ? ' id="my-sock"' : '') + ' style="left:' + (j * 25) + '%;top:' + (me ? top - 4 : top) + 'px">' + (me ? '<i class="halo"></i>' + sockSVG(x.id, false, 'w' + (i + j), 70, 104, '') : miniSock(x.id, false, i + j))
           + (me ? '<i class="tw t1"></i><i class="tw t2"></i><i class="tw t3"></i>' : '')
           + (me ? '<span class="nm" style="margin-top:4px;letter-spacing:0;font-size:23px">' + esc((saved && saved.name) || x.n) + '</span>' : '<span class="co">' + esc(x.c) + '</span><span class="nm">' + esc(x.n) + '</span>') + '</div>';
       });
